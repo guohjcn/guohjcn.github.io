@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinSweep — 让 Windows 保持轻快的清理与设置工具</title>
+  <meta name="description" content="WinSweep 是一款安全、透明、完全离线的 Windows 清理与设置工具：智能清理、空间分析、临时文件扫描、常用系统开关，先看后删，不驻留后台。">
+  <meta name="theme-color" content="#0067C0">
+  <meta property="og:title" content="WinSweep — 让 Windows 保持轻快">
+  <meta property="og:description" content="安全、透明、完全离线的 Windows 清理与设置工具。先看后删，不驻留后台。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- 提示：下载与仓库链接集中在下方 4 处（顶部下载按钮、各功能按钮、下载区两个按钮），
+     上传前把 https://github.com/herry-tan10/WinSweep 换成你的实际仓库地址即可。 -->
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="WinSweep 首页">
+      <img src="assets/logo.png" alt="WinSweep">
+      <span>
+        <span class="brand-name">WinSweep</span>
+        <span class="brand-sub">Windows 清理与优化</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#clean">智能清理</a>
+      <a href="#scan">空间分析</a>
+      <a href="#temp">临时文件</a>
+      <a href="#tweaks">系统设置</a>
+      <a href="#records">清理记录</a>
+      <a href="#safety">安全保障</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-pill" href="en/index.html" title="English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+        EN
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        免费下载
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 首屏 ================= -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-badge reveal"><span class="dot"></span>Windows 10 / 11 · 免费 · 无需安装</span>
+      <h1 class="reveal" style="--delay:.08s">让 Windows，<br>回到<span class="grad">刚装好时的轻快</span></h1>
+      <p class="lead reveal" style="--delay:.16s">垃圾清理、空间分析、临时文件排查、常用系统开关，都在同一个干净的窗口里完成。先看后删，完全离线，不打扰你的工作和游戏。</p>
+      <div class="hero-cta reveal" style="--delay:.24s">
+        <a class="btn btn-primary" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          立即下载
+        </a>
+        <a class="btn btn-ghost" href="#clean">
+          看看它能做什么
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="chips reveal" style="--delay:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>完全离线</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>不驻留后台</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>先看后删</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>6 种界面语言</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="--delay:.2s">
+      <div class="hero-shot-wrap">
+        <div class="hero-glow"></div>
+        <img class="hero-shot" src="assets/shots/zh/overview.png" width="1252" height="821" alt="WinSweep 概览页：磁盘空间、可安全清理大小与最近一次清理" fetchpriority="high">
+        <div class="float-card float-a">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span><b>L1 安全清理</b><span>缓存与临时文件 · 默认勾选</span></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg></span>
+          <span><b>清理完成</b><span>本次释放 632.4 MB</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mouse"></span>
+    向下滚动
+  </div>
+</section>
+
+<!-- ================= 数据条 ================= -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-count="95">95</span><em>条</em></div>
+      <div class="stat-label">清理规则，覆盖日常与专业场景</div>
+    </div>
+    <div class="stat reveal" style="--delay:.08s">
+      <div class="stat-num"><span data-count="6">6</span><em>大类</em></div>
+      <div class="stat-label">系统 · 浏览器 · 开发 · AI · 社交 · 商店</div>
+    </div>
+    <div class="stat reveal" style="--delay:.16s">
+      <div class="stat-num"><span data-count="14">14</span><em>项</em></div>
+      <div class="stat-label">常用 Windows 设置，一键开关</div>
+    </div>
+    <div class="stat reveal" style="--delay:.24s">
+      <div class="stat-num"><span data-count="6">6</span><em>种</em></div>
+      <div class="stat-label">界面语言，实时切换</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 智能清理 ================= -->
+<section class="section feature" id="clean">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">01</span><span class="f-tag">智能清理</span></div>
+      <h2>一键看清，<br>哪里可以放心清</h2>
+      <p class="f-lead">点一下「分析」，WinSweep 会把散落在系统与各类软件里的可清理内容按类别列出，并自动按占用大小排序——先清最占地方的那几个。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>L1 / L2 / L3 三级风险标记</b><span>安全缓存默认勾选；需谨慎的项目逐项确认；危险的会话、模型与项目文件必须二次确认。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>清理前先预览完整清单</b><span>每一项都写清「它会做什么」、会动哪些目录，确认无误再执行，不会悄悄删东西。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>单项清理，也能先打开看看</b><span>每一行都有「打开位置」与「单独清理」两个小按钮，拿不准就先打开文件夹亲自确认。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>专清常见大块头</b><span>浏览器缓存、开发工具依赖、AI 客户端运行时，以及微信 / QQ 的可删除缓存目录——聊天记录不碰。</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#scan">接着看空间分析<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/clean.png" width="1252" height="821" loading="lazy" alt="智能清理：按风险分级并显示可清理大小">
+        <span class="shot-badge b-pos-a">按占用大小自动排序</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 空间分析 ================= -->
+<section class="section feature tint rev" id="scan">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">02</span><span class="f-tag">空间分析</span></div>
+      <h2>看清是谁，<br>悄悄占满了磁盘</h2>
+      <p class="f-lead">选一个磁盘或文件夹，WinSweep 以只读方式扫描：左侧树图一眼看出最大的目录，右侧子目录列表按大小排序，还带最后修改时间。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>目录树图 + 子目录列表</b><span>面积越大越占空间；占比、大小、最后修改时间一目了然，新的旧的心里有数。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>「大文件 Top 200」直击元凶</b><span>不想翻目录？一键切到大文件排行，最大的单个文件直接列出来。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>深不见底也能继续往下</b><span>翻到第 5 层还想看？点「继续向下扫描」，新结果会追加到当前目录树，之前扫的不会丢。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>多选批量删除，带风险确认</b><span>第三级及更深的子目录可以多选后一起删除，删前弹窗确认；名称含 backup、download 等还会再问一次。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/scan.png" width="1252" height="821" loading="lazy" alt="空间分析：目录树图、子目录列表与大文件排行">
+        <span class="shot-badge b-pos-b">只读扫描，不改动任何文件</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 临时文件扫描 ================= -->
+<section class="section feature" id="temp">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">03</span><span class="f-tag">临时文件扫描</span></div>
+      <h2>藏在各处的缓存大目录，<br>一个不漏</h2>
+      <p class="f-lead">很多缓存不在「标准位置」，而是躲在各个软件自己的目录里。WinSweep 会从磁盘根目录向下翻 10 层，把名字带 cache、temp、update 等关键词的大目录找出来。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>自动过滤小目录</b><span>默认只看大于 10 MB 的目录，不拿一堆零碎小文件烦你。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>按位置与名称自动分级</b><span>普通缓存目录按安全项处理；位于个人文件区、名字又像备份或下载的目录会标为「谨慎清理」，删除前再确认。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>右键直接打开确认</b><span>拿不准的目录，右键就能在资源管理器中打开看一眼，再决定删不删。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>关键词由你定</b><span>扫描层数、最小体积、关键词与豁免名称都可以按自己的习惯调整。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/temp.png" width="1252" height="821" loading="lazy" alt="临时文件扫描：列出散落在磁盘各处的大缓存目录">
+        <span class="shot-badge warn b-pos-a">危险目录自动标记</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 系统设置 ================= -->
+<section class="section feature tint rev" id="tweaks">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">04</span><span class="f-tag">系统设置</span></div>
+      <h2>常用 Windows 开关，<br>一处全部搞定</h2>
+      <p class="f-lead">每次装完系统都要手动改一遍的小开关，现在都在这一个页面里：经典右键菜单、显示扩展名、显示隐藏文件、任务栏左对齐……</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>14 项高频设置</b><span>资源管理器、任务栏、外观与系统，每一类都只放每天真正会用到的选项。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>写清会改什么，透明可控</b><span>每一项都直接展示它会修改的位置和值，开启、关闭都是一键完成。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>「开发者推荐」一键设置</b><span>懒得逐项挑？一键打开常用组合，也可以随时「还原全部」回到默认。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>内置「重启资源管理器」</b><span>改完点一下立刻生效，不用自己去找进程。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/tweaks.png" width="1252" height="821" loading="lazy" alt="系统设置：经典右键菜单、扩展名、任务栏对齐等开关">
+        <span class="shot-badge b-pos-b">9 / 14 已开启，随时可还原</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 清理记录与程序设置 ================= -->
+<section class="section feature" id="records">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">05</span><span class="f-tag">清理记录与程序设置</span></div>
+      <h2>每一次清理，<br>都有据可查</h2>
+      <p class="f-lead">清理完之后发生了什么，不应该只留一个「成功」了事。WinSweep 会把这次清理的完整回执保存在你自己的电脑上，随时能翻出来看。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>释放空间、成功 / 失败 / 跳过一目了然</b><span>被占用或无权限的文件会如实标为失败或部分完成，并说明原因——不会把没删掉的算成成功。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>目录清单完整记录</b><span>临时目录清理和空间分析删除的每一个目录都会列出来，并保存在回执里。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>记录可查看、导出、定位</b><span>展开回执原文、导出为文件，或者直接打开记录所在的文件夹。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>外观、语言与规则都在这里调</b><span>亮色 / 暗色 / 跟随系统，6 种界面语言实时切换，清理规则文件也能一键编辑。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/settings.png" width="1252" height="821" loading="lazy" alt="程序设置：主题、界面语言与清理规则">
+        <span class="shot-badge b-pos-a">所有设置只保存在本机</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 亮色与暗色 ================= -->
+<section class="section feature tint rev" id="theme">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">06</span><span class="f-tag">亮色与暗色</span></div>
+      <h2>白天清爽，<br>夜里护眼</h2>
+      <p class="f-lead">两套界面都按同一套设计打磨：文字清晰、层次分明。可以固定用亮色或暗色，也可以跟随 Windows 的模式自动切换。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>亮色：清爽通透</b><span>浅灰底 + 白色卡片，信息密度高但不拥挤，适合白天使用。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>暗色：低亮度不刺眼</b><span>深灰而非纯黑，夜里或长时间使用更舒服，强调色自动换成更柔和的亮蓝。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>跟随系统自动切换</b><span>不用手动改来改去，Windows 切换模式时界面也会跟着变。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="theme-demo">
+        <div class="seg" role="tablist" aria-label="主题预览">
+          <button type="button" data-theme-btn="light" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            亮色
+          </button>
+          <button type="button" data-theme-btn="dark" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            暗色
+          </button>
+        </div>
+        <div class="theme-stage">
+          <div class="theme-stack" id="themeStack">
+            <img class="shot t-light" src="assets/shots/zh/clean.png" width="1252" height="821" loading="lazy" alt="WinSweep 亮色主题">
+            <img class="shot t-dark" src="assets/shots/zh/dark-clean.png" width="1252" height="821" loading="lazy" alt="WinSweep 暗色主题">
+          </div>
+        </div>
+        <p class="theme-caption">点上面的按钮，预览两种主题</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 安全保障 ================= -->
+<section class="section safety" id="safety">
+  <div class="wrap">
+    <div class="safety-head reveal">
+      <span class="safety-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/></svg>安全保障</span>
+      <h2>放心清理，因为我们把边界看得很重</h2>
+      <p>清理工具最怕「误删」和「越权」。WinSweep 的每一条规则、每一次删除，都守着下面这几条底线。</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safe-card reveal">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 5.5-2.8"/><path d="M15.5 9.9A10 10 0 0 1 19 12.5"/><path d="M2 8.5a15 15 0 0 1 4.5-2.6"/><path d="M22 8.5a15 15 0 0 0-9.6-3.4"/></svg></span>
+        <h3>完全离线</h3>
+        <p>不联网、不驻留后台、不上传任何数据。整个程序就是一个文件夹，用完即走。</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.06s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+        <h3>先看后删</h3>
+        <p>分析和扫描都是只读的。清理前先列出完整清单，不可逆的操作还要输入确认词。</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.12s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>不会误伤</h3>
+        <p>凭证文件与受保护目录永不触碰；正在使用或没有权限的文件会跳过，并如实告诉你数量。</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.18s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>不自行提权</h3>
+        <p>涉及系统级清理时会明确提示，由你决定是否以管理员身份运行，不会偷偷弹权限框。</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.24s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span>
+        <h3>L3 二次确认</h3>
+        <p>AI 会话、模型、聊天记录、项目文件等高风险内容默认不勾选；即使勾选，删除前仍需再次确认。</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.3s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9.5 8.5h5"/><path d="M9.5 12.5h5"/></svg></span>
+        <h3>本地回执</h3>
+        <p>每次清理都会生成一份本地记录，写清释放空间与每一项的结果，可随时查看、导出。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 下载 ================= -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-logo"><img src="assets/logo.png" width="84" height="84" alt="WinSweep"></div>
+      <h2>现在，把轻快带回你的电脑</h2>
+      <p>免费、无需安装，下载后双击即可运行。支持 Windows 10 / 11，系统自带 .NET Framework 4.5 及以上即可。</p>
+      <div class="dl-actions">
+        <a class="btn btn-white" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          下载 WinSweep
+        </a>
+        <a class="btn btn-outline-white" href="https://github.com/herry-tan10/WinSweep">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          浏览源代码
+        </a>
+      </div>
+      <div class="dl-meta">当前版本 v1.0.0 · MIT License · 界面支持 简体中文 / English / 日本語 / Français / Deutsch / Español</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" width="26" height="26" alt="">
+      WinSweep
+      <span style="font-weight:400;color:var(--muted)">· 让 Windows 保持轻快</span>
+    </div>
+    <div class="foot-links">
+      <a href="#clean">智能清理</a>
+      <a href="#scan">空间分析</a>
+      <a href="#temp">临时文件</a>
+      <a href="#tweaks">系统设置</a>
+      <a href="#safety">安全保障</a>
+      <a href="en/index.html">English</a>
+      <a href="https://github.com/herry-tan10/WinSweep">GitHub</a>
+    </div>
+    <div class="foot-copy">
+      <span>© 2026 WinSweep · MIT License</span>
+      <span>完全离线 · 不驻留后台 · 不收集数据</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= 右侧锚点 ================= -->
+<nav class="dots" aria-label="快捷跳转">
+  <a href="#home" aria-label="首页"><span>首页</span></a>
+  <a href="#clean" aria-label="智能清理"><span>智能清理</span></a>
+  <a href="#scan" aria-label="空间分析"><span>空间分析</span></a>
+  <a href="#temp" aria-label="临时文件"><span>临时文件</span></a>
+  <a href="#tweaks" aria-label="系统设置"><span>系统设置</span></a>
+  <a href="#records" aria-label="清理记录"><span>清理记录</span></a>
+  <a href="#theme" aria-label="亮色与暗色"><span>亮色与暗色</span></a>
+  <a href="#safety" aria-label="安全保障"><span>安全保障</span></a>
+  <a href="#download" aria-label="立即下载"><span>立即下载</span></a>
+</nav>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

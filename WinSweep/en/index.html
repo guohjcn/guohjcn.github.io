@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinSweep — Fast, transparent Windows cleanup &amp; tweaks</title>
+  <meta name="description" content="WinSweep is a safe, transparent, fully offline cleanup and settings tool for Windows: smart cleanup, space analysis, hidden temp-file scan and everyday tweaks. See before you delete.">
+  <meta name="theme-color" content="#0067C0">
+  <meta property="og:title" content="WinSweep — Make Windows feel new again">
+  <meta property="og:description" content="A safe, transparent, fully offline cleanup and settings tool for Windows. See before you delete.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<!-- Tip: download and repository links live in 4 places (top Download button, feature links, two download buttons).
+     Before publishing, replace https://github.com/herry-tan10/WinSweep with your actual repository URL. -->
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= Nav ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="WinSweep home">
+      <img src="../assets/logo.png" alt="WinSweep">
+      <span>
+        <span class="brand-name">WinSweep</span>
+        <span class="brand-sub">Windows cleanup &amp; tweaks</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#clean">Cleanup</a>
+      <a href="#scan">Space</a>
+      <a href="#temp">Temp files</a>
+      <a href="#tweaks">Tweaks</a>
+      <a href="#records">Records</a>
+      <a href="#safety">Safety</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-pill" href="../index.html" title="简体中文">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+        中文
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        Download
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-badge reveal"><span class="dot"></span>Windows 10 / 11 · Free · No install</span>
+      <h1 class="reveal" style="--delay:.08s">Make Windows<br><span class="grad">feel new again</span></h1>
+      <p class="lead reveal" style="--delay:.16s">Disk cleanup, space analysis, hidden cache hunting and the everyday Windows switches — all in one clean window. See everything before it goes. Fully offline, and it never sits in your background.</p>
+      <div class="hero-cta reveal" style="--delay:.24s">
+        <a class="btn btn-primary" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download free
+        </a>
+        <a class="btn btn-ghost" href="#clean">
+          See what it does
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="chips reveal" style="--delay:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Fully offline</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>No background service</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Preview before delete</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>6 languages</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="--delay:.2s">
+      <div class="hero-shot-wrap">
+        <div class="hero-glow"></div>
+        <img class="hero-shot" src="../assets/shots/en/overview.png" width="1252" height="821" alt="WinSweep overview: disk space, safely cleanable size and recent cleanups" fetchpriority="high">
+        <div class="float-card float-a">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span><b>L1 Safe cleanup</b><span>Caches &amp; temp files · pre-selected</span></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg></span>
+          <span><b>Cleanup complete</b><span>632.4 MB freed this time</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mouse"></span>
+    Scroll down
+  </div>
+</section>
+
+<!-- ================= Stats ================= -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-count="95">95</span><em>rules</em></div>
+      <div class="stat-label">Cleanup rules for everyday &amp; pro scenarios</div>
+    </div>
+    <div class="stat reveal" style="--delay:.08s">
+      <div class="stat-num"><span data-count="6">6</span><em>groups</em></div>
+      <div class="stat-label">System · Browser · Dev · AI · Social · Store</div>
+    </div>
+    <div class="stat reveal" style="--delay:.16s">
+      <div class="stat-num"><span data-count="14">14</span><em>tweaks</em></div>
+      <div class="stat-label">Everyday Windows switches, one click</div>
+    </div>
+    <div class="stat reveal" style="--delay:.24s">
+      <div class="stat-num"><span data-count="6">6</span><em>langs</em></div>
+      <div class="stat-label">Interface languages, switched live</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 Smart Cleanup ================= -->
+<section class="section feature" id="clean">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">01</span><span class="f-tag">Smart cleanup</span></div>
+      <h2>See at a glance<br>what's safe to clean</h2>
+      <p class="f-lead">Click Analyze and WinSweep lists everything that can be cleaned across Windows and your apps, grouped by category and sorted by how much space it takes — biggest wins first.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>L1 / L2 / L3 risk levels</b><span>Safe caches come pre-selected; careful items need your confirmation; dangerous sessions, models and project files require a second confirmation.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Preview the full list first</b><span>Every item explains what it does and which folders it touches. Confirm the list before anything runs — nothing is deleted quietly.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Clean one item, or open it first</b><span>Each row has Open location and Clean just this buttons. Not sure? Peek inside Explorer before you decide.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Built for the real space hogs</b><span>Browser caches, dev-tool dependencies, AI runtimes, and deletable WeChat / QQ cache folders — never your chat history.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#scan">Next: Space analysis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/clean.png" width="1252" height="821" loading="lazy" alt="Smart cleanup: items ranked by risk with cleanable size">
+        <span class="shot-badge b-pos-a">Sorted by size, largest first</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 Space Analysis ================= -->
+<section class="section feature tint rev" id="scan">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">02</span><span class="f-tag">Space analysis</span></div>
+      <h2>Find out who quietly<br>filled your disk</h2>
+      <p class="f-lead">Pick a drive or folder and WinSweep scans it read-only: a treemap shows the biggest folders at a glance, while the subfolder list sorts by size with last-modified time.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Treemap + subfolder list</b><span>Bigger blocks mean more space. Share, size and last-modified date sit side by side, so you know what's fresh and what's stale.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Top 200 largest files</b><span>Don't want to dig? Switch to the large-file ranking and see the biggest individual files right away.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Go deeper than 5 levels</b><span>Reached level 5 and still curious? Choose Scan deeper and new results are appended to the tree without losing what's already scanned.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Multi-select with risk checks</b><span>Subfolders at level 3 and deeper can be multi-selected and deleted together. A dialog confirms first; names like backup or download get a second check.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/scan.png" width="1252" height="821" loading="lazy" alt="Space analysis: treemap, subfolder list and top files">
+        <span class="shot-badge b-pos-b">Read-only scan — nothing is changed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 Temp File Scan ================= -->
+<section class="section feature" id="temp">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">03</span><span class="f-tag">Temp file scan</span></div>
+      <h2>Hidden cache folders,<br>none missed</h2>
+      <p class="f-lead">Many caches don't live in standard locations — they hide inside each app's own folders. WinSweep scans up to 10 levels deep from the drive root and finds large folders named with keywords like cache, temp or update.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Small folders filtered out</b><span>By default only folders larger than 10 MB are shown, so tiny leftovers don't get in your way.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Ranked by location and name</b><span>Ordinary cache folders are treated as safe; folders in personal areas with backup- or download-like names are marked Caution and confirmed before deletion.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Right-click to inspect</b><span>Open any folder in Explorer from the context menu, take a look, then decide whether to remove it.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Keywords are yours</b><span>Scan depth, minimum size, keywords and exemptions can all be tuned to your own habits.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/temp.png" width="1252" height="821" loading="lazy" alt="Temp file scan: large cache folders found across the drive">
+        <span class="shot-badge warn b-pos-a">Risky folders flagged automatically</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 System Tweaks ================= -->
+<section class="section feature tint rev" id="tweaks">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">04</span><span class="f-tag">System tweaks</span></div>
+      <h2>Everyday Windows switches,<br>all in one place</h2>
+      <p class="f-lead">The little toggles you change after every fresh install now live on one page: classic right-click menu, file extensions, hidden files, left-aligned taskbar and more.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>14 popular tweaks</b><span>Explorer, taskbar, appearance and system — only the options you'll actually use day to day.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Transparent by design</b><span>Each item shows exactly where and what it changes. Toggle it on or off with one click.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Developer Picks, one click</b><span>Don't want to pick one by one? Turn on a curated set in one click, and Restore all whenever you like.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Built-in Explorer restart</b><span>Apply your changes and restart Explorer right from the page — no need to hunt for the process yourself.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/tweaks.png" width="1252" height="821" loading="lazy" alt="System tweaks: classic context menu, extensions, taskbar alignment">
+        <span class="shot-badge b-pos-b">9 / 14 enabled, restore anytime</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 Records & Settings ================= -->
+<section class="section feature" id="records">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">05</span><span class="f-tag">Records &amp; app settings</span></div>
+      <h2>Every cleanup<br>leaves a receipt</h2>
+      <p class="f-lead">What happened after a cleanup shouldn't just say "done". WinSweep keeps the full receipt on your own computer, ready to revisit whenever you want.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Freed space, success / failed / skipped at a glance</b><span>Files in use or without permission are reported as failed or partial with the reason — never counted as a success.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Folder list recorded in full</b><span>Every folder removed by Temp Scan or Space Analysis is listed and stored in the receipt.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>View, export, locate</b><span>Open the raw receipt, export it to a file, or jump straight to its folder.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Appearance, language and rules in one place</b><span>Light / Dark / Follow system, six interface languages switched live, and one-click editing of the cleanup rules file.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/settings.png" width="1252" height="821" loading="lazy" alt="App settings: theme, interface language and cleanup rules">
+        <span class="shot-badge b-pos-a">All settings stay on your PC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 Light & Dark ================= -->
+<section class="section feature tint rev" id="theme">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">06</span><span class="f-tag">Light &amp; dark</span></div>
+      <h2>Crisp by day,<br>easy by night</h2>
+      <p class="f-lead">Both themes are crafted from the same design: clear type, clear hierarchy. Pin Light or Dark, or follow Windows and let it switch automatically.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Light: bright and clear</b><span>Soft gray surfaces with white cards — dense but never crowded, made for daytime.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Dark: dim and gentle</b><span>Deep gray rather than pure black for comfortable evenings, with a softer blue accent.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Follows Windows</b><span>When Windows switches mode, WinSweep switches with it — no manual toggling.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="theme-demo">
+        <div class="seg" role="tablist" aria-label="Theme preview">
+          <button type="button" data-theme-btn="light" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-btn="dark" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="theme-stage">
+          <div class="theme-stack" id="themeStack">
+            <img class="shot t-light" src="../assets/shots/en/clean.png" width="1252" height="821" loading="lazy" alt="WinSweep light theme">
+            <img class="shot t-dark" src="../assets/shots/en/dark-clean.png" width="1252" height="821" loading="lazy" alt="WinSweep dark theme">
+          </div>
+        </div>
+        <p class="theme-caption">Click the buttons above to preview both themes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Safety ================= -->
+<section class="section safety" id="safety">
+  <div class="wrap">
+    <div class="safety-head reveal">
+      <span class="safety-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/></svg>Safety</span>
+      <h2>Clean with confidence — the boundaries matter</h2>
+      <p>The two things people fear about cleanup tools are accidental deletion and overreach. Every rule and every delete in WinSweep respects these lines.</p>
+    </div>
+    <div class="safety-grid">
+      <div class="safe-card reveal">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 5.5-2.8"/><path d="M15.5 9.9A10 10 0 0 1 19 12.5"/><path d="M2 8.5a15 15 0 0 1 4.5-2.6"/><path d="M22 8.5a15 15 0 0 0-9.6-3.4"/></svg></span>
+        <h3>Fully offline</h3>
+        <p>No network, no background service, no data collection. The whole app is just a folder — run it, close it, it's gone.</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.06s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+        <h3>See before you delete</h3>
+        <p>Analysis and scans are read-only. You get the full list before cleanup, and irreversible actions ask you to type a confirmation word.</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.12s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Nothing important gets caught</h3>
+        <p>Credentials and protected folders are never touched. Files in use or without permission are skipped — and counted honestly.</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.18s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>No silent elevation</h3>
+        <p>System-level cleanup tells you clearly and lets you decide whether to run WinSweep as administrator — no sneaky permission prompts.</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.24s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span>
+        <h3>L3 double confirmation</h3>
+        <p>High-risk items like AI sessions, models, chats and project files are unticked by default — and still ask again before deletion.</p>
+      </div>
+      <div class="safe-card reveal" style="--delay:.3s">
+        <span class="safe-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9.5 8.5h5"/><path d="M9.5 12.5h5"/></svg></span>
+        <h3>Local receipts</h3>
+        <p>Every cleanup writes a local record of space freed and each item's result. View or export it anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Download ================= -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-logo"><img src="../assets/logo.png" width="84" height="84" alt="WinSweep"></div>
+      <h2>Bring the lightness back to your PC</h2>
+      <p>Free, no installer needed — just download and double-click. Works on Windows 10 / 11 with the built-in .NET Framework 4.5 or later.</p>
+      <div class="dl-actions">
+        <a class="btn btn-white" href="https://github.com/herry-tan10/WinSweep/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download WinSweep
+        </a>
+        <a class="btn btn-outline-white" href="https://github.com/herry-tan10/WinSweep">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          View source
+        </a>
+      </div>
+      <div class="dl-meta">Version 1.0.0 · MIT License · Interface in English / 简体中文 / 日本語 / Français / Deutsch / Español</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="../assets/logo.png" width="26" height="26" alt="">
+      WinSweep
+      <span style="font-weight:400;color:var(--muted)">· Make Windows feel new</span>
+    </div>
+    <div class="foot-links">
+      <a href="#clean">Cleanup</a>
+      <a href="#scan">Space analysis</a>
+      <a href="#temp">Temp files</a>
+      <a href="#tweaks">Tweaks</a>
+      <a href="#safety">Safety</a>
+      <a href="../index.html">简体中文</a>
+      <a href="https://github.com/herry-tan10/WinSweep">GitHub</a>
+    </div>
+    <div class="foot-copy">
+      <span>© 2026 WinSweep · MIT License</span>
+      <span>Fully offline · No background service · No data collection</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Right dots ================= -->
+<nav class="dots" aria-label="Quick jump">
+  <a href="#home" aria-label="Home"><span>Home</span></a>
+  <a href="#clean" aria-label="Smart cleanup"><span>Smart cleanup</span></a>
+  <a href="#scan" aria-label="Space analysis"><span>Space analysis</span></a>
+  <a href="#temp" aria-label="Temp files"><span>Temp files</span></a>
+  <a href="#tweaks" aria-label="System tweaks"><span>System tweaks</span></a>
+  <a href="#records" aria-label="Records"><span>Records</span></a>
+  <a href="#theme" aria-label="Light &amp; dark"><span>Light &amp; dark</span></a>
+  <a href="#safety" aria-label="Safety"><span>Safety</span></a>
+  <a href="#download" aria-label="Download"><span>Download</span></a>
+</nav>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
