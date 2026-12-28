@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindMap — A light, local-first mind mapping tool</title>
+  <meta name="description" content="MindMap is a light, local-first mind mapping tool: open .xmind and .mmap files, five layouts, four color schemes, 54 markers, PNG and layered Excel export, optional AI assistant and 8 UI languages. Free and open source.">
+  <meta name="theme-color" content="#5B6CFF">
+  <meta property="og:title" content="MindMap — Turn scattered thoughts into a map you can read at a glance">
+  <meta property="og:description" content="A light, local-first mind mapping tool. Five layouts, four color schemes, 54 markers, one-click PNG and layered Excel export.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<!-- Note: download and repository links appear in several places (top download button,
+     feature buttons, the two buttons in the download section, footer GitHub link).
+     Before uploading, replace https://github.com/guohjcn/mindmap with your actual repository URL. -->
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= Top navigation ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="MindMap home">
+      <img src="../assets/logo.png" alt="MindMap">
+      <span>
+        <span class="brand-name">MindMap</span>
+        <span class="brand-sub">Local mind mapping</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Page navigation">
+      <a href="#layouts">Layouts</a>
+      <a href="#theme">Colors</a>
+      <a href="#markers">Markers</a>
+      <a href="#export">Export</a>
+      <a href="#outline">Outline</a>
+      <a href="#ai">AI</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-pill" href="../index.html" title="简体中文">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+        中文
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/guohjcn/mindmap/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        Download free
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-badge reveal"><span class="dot"></span>v1.0.0.1 · Free · Local-first</span>
+      <h1 class="reveal" style="--delay:.08s">Turn scattered thoughts<br>into a <span class="grad">map you can<br>read at a glance</span></h1>
+      <p class="lead reveal" style="--delay:.16s">MindMap is a light, local-first mind mapping tool: open .xmind and .mmap files, shape ideas with five layouts, highlight what matters with colors, markers and labels, then export a crisp image or a layered spreadsheet. No sign-up, no uploads — everything stays on your computer.</p>
+      <div class="hero-cta reveal" style="--delay:.24s">
+        <a class="btn btn-primary" href="https://github.com/guohjcn/mindmap/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download free
+        </a>
+        <a class="btn btn-ghost" href="#layouts">
+          See what it can do
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="chips reveal" style="--delay:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Local-first</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Works offline</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Opens .xmind</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>8 UI languages</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="--delay:.2s">
+      <div class="hero-shot-wrap">
+        <div class="hero-glow"></div>
+        <img class="hero-shot" src="../assets/shots/en/overview.png" width="2160" height="1350" alt="MindMap main window: a colorful mind map with markers and labels, next to the design panel" fetchpriority="high">
+        <div class="float-card float-a">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="2"/><rect x="14" y="4" width="7" height="6" rx="2"/><rect x="14" y="14" width="7" height="6" rx="2"/><path d="M10 7h4M17 10v4"/></svg></span>
+          <span><b>5 layouts</b><span>Logic · Org · Fishbone · Brace</span></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z"/></svg></span>
+          <span><b>54 built-in markers</b><span>Priority · Task · Flag · Star</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mouse"></span>
+    Scroll down
+  </div>
+</section>
+
+<!-- ================= Stats band ================= -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-count="5">5</span></div>
+      <div class="stat-label">layouts, one click to switch</div>
+    </div>
+    <div class="stat reveal" style="--delay:.08s">
+      <div class="stat-num"><span data-count="4">4</span></div>
+      <div class="stat-label">color schemes for the whole map</div>
+    </div>
+    <div class="stat reveal" style="--delay:.16s">
+      <div class="stat-num"><span data-count="54">54</span></div>
+      <div class="stat-label">built-in markers in six groups</div>
+    </div>
+    <div class="stat reveal" style="--delay:.24s">
+      <div class="stat-num"><span data-count="8">8</span></div>
+      <div class="stat-label">UI languages, switched live</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 Layouts ================= -->
+<section class="section feature" id="layouts">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">01</span><span class="f-tag">Layouts</span></div>
+      <h2>One map,<br>five ways to look at it</h2>
+      <p class="f-lead">When your thinking changes, the map should follow. MindMap ships five classic layouts — logic chart (right / left), org chart, fishbone and brace map. Pick one and the whole map re-flows instantly; no need to start over.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Five layouts, one click</b><span>Choose from the template panel or the menu; topics and connectors realign automatically.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Three connector styles</b><span>Elbow for clean right-angle routes (default), curved for a softer classic look, straight for simplicity.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Big maps stay easy to read</b><span>Drag blank space to pan, Ctrl + scroll to zoom, and hit “Fit to canvas” to see everything at once.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>No overlapping topics, tidy in any language</b><span>Sizes and spacing are calculated for every topic; English wraps at whole words, and exports look just as neat.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#theme">Next: colors and themes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/layouts.png" width="2160" height="1350" loading="lazy" alt="Skeleton templates panel: logic chart right, logic chart left, org chart, fishbone and brace map">
+        <span class="shot-badge b-pos-a">5 layout templates</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 Colors & themes ================= -->
+<section class="section feature tint rev" id="theme">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">02</span><span class="f-tag">Colors &amp; themes</span></div>
+      <h2>Bright by day,<br>easy on the eyes at night</h2>
+      <p class="f-lead">Four color schemes plus light and dark interfaces. Select any topic to fine-tune its fill, text color and shape so the key points stand out naturally.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Four schemes, one click</b><span>Rainbow, Soft, Business and Mono. Child topics inherit their branch color — lighter with depth — and connectors match.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Light / dark interface</b><span>Crisp and airy in daylight, low-glare at night. Your choice is remembered on this device.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Per-topic styling</b><span>Shape (rounded, rectangle, ellipse), fill, text color, corner radius and font size — set individually or inherit from the branch.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Three canvas backgrounds</b><span>Plain white, dotted or transparent — great for screenshots, documents and slides.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="theme-demo">
+        <div class="seg" role="tablist" aria-label="Theme preview">
+          <button type="button" data-theme-btn="light" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-btn="dark" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="theme-stage">
+          <div class="theme-stack" id="themeStack">
+            <img class="shot t-light" src="../assets/shots/en/theme-light.png" width="2160" height="1350" loading="lazy" alt="MindMap light interface with four color schemes">
+            <img class="shot t-dark" src="../assets/shots/en/theme-dark.png" width="2160" height="1350" loading="lazy" alt="MindMap dark interface with four color schemes">
+          </div>
+        </div>
+        <p class="theme-caption">Click the buttons above to preview both interfaces</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 Markers, labels & notes ================= -->
+<section class="section feature" id="markers">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">03</span><span class="f-tag">Markers, labels &amp; notes</span></div>
+      <h2>The important parts,<br>visible at a glance</h2>
+      <p class="f-lead">Priority, progress, risk, ideas — mark them with icons and labels so anyone reading the map gets it immediately. Longer context goes into notes, off the canvas.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>54 markers in 6 groups</b><span>Priority, task, flag, star, people and symbol — colorful round badges that read clearly on every topic.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Custom labels</b><span>Add any text label to a topic; it sits beside the node like a pill and moves with it.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Notes on every topic</b><span>Keep background and details in the design panel; changes are saved as you type.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Show or hide at will</b><span>Markers and labels can be hidden any time for a cleaner view — nothing is deleted.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#export">Next: export<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/markers.png" width="2160" height="1350" loading="lazy" alt="Markers and labels panel: 54 markers for priority, task, flag, star and more">
+        <span class="shot-badge b-pos-b">54 markers · 6 groups</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 Export ================= -->
+<section class="section feature tint rev" id="export">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">04</span><span class="f-tag">Export</span></div>
+      <h2>Finished the map?<br>Share it right away</h2>
+      <p class="f-lead">Paste it into a document or deck? Export a high-resolution PNG. Need a checklist? Export a layered Excel sheet. Both come straight from the same map — no manual reformatting.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>High-resolution PNG</b><span>1x / 2x / 3x, white or transparent background, auto-trimmed; collapsed branches stay out of the image.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Layered Excel sheet</b><span>One column per level, one row per leaf topic, with parent topics merged vertically into a tree by default.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Ready to keep working</b><span>Header frozen with filters, a branch color stripe in the first column, and markers appended to the text.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Live preview before export</b><span>Toggle color stripe, markers and cell merging — the preview table updates instantly.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/export.png" width="2160" height="1350" loading="lazy" alt="Export panel: Excel layered table settings with live preview">
+        <span class="shot-badge b-pos-a">PNG · layered Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 Outline & fast editing ================= -->
+<section class="section feature" id="outline">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">05</span><span class="f-tag">Outline &amp; fast editing</span></div>
+      <h2>Stay on the keyboard,<br>never lose your way</h2>
+      <p class="f-lead">Keyboard-first users never need the mouse; if you are new, every selected topic shows a round “+” button so you can keep writing with one click.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Shortcuts that stick</b><span>Tab adds a subtopic, Enter adds a sibling, F2 edits, Space folds / unfolds, Delete removes.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>80 steps of undo and redo</b><span>Try things freely with Ctrl + Z / Ctrl + Y and step back whenever you need.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Outline view</b><span>The Outline tab lists every topic by level; click one to expand and jump straight to it.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>A “+” button on selection</b><span>No shortcuts to memorize — click the round button beside a topic to add a subtopic.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/outline.png" width="2160" height="1350" loading="lazy" alt="Outline panel: every topic listed by level, click to jump to it">
+        <span class="shot-badge b-pos-b">80 undo steps · outline jump</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 AI assistant ================= -->
+<section class="section feature tint rev" id="ai">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">06</span><span class="f-tag">AI assistant (optional)</span></div>
+      <h2>Let AI help you start —<br>you stay in charge</h2>
+      <p class="f-lead">Paste meeting notes, an article or a pile of thoughts and let AI organize them into a clear mind map. It works the other way too: turn an existing map into readable prose. Skip AI entirely and nothing else changes.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Text → mind map</b><span>Generates a full structure in one go and replaces the canvas; undo brings your previous map back.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Mind map → text</b><span>The local outline works fully offline and turns markers and labels into symbols; or let AI expand it into an article.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Works with OpenAI-compatible APIs</b><span>Enter your own endpoint, model and key — use whichever provider you like.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Keys stay on this device</b><span>Never written into map files and never included in exports.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/en/ai.png" width="2160" height="1350" loading="lazy" alt="AI assistant panel: text to mind map and mind map to text">
+        <span class="shot-badge b-pos-a">Optional · bring your own API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Local-first ================= -->
+<section class="section trust" id="trust">
+  <div class="wrap">
+    <div class="trust-head reveal">
+      <span class="trust-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/></svg>Local-first</span>
+      <h2>Your ideas belong to you</h2>
+      <p>A mind map often holds your rawest, least polished thinking. MindMap treats keeping data on your own machine as a baseline: no accounts, no file uploads, no forced connection.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path d="M10 19h4"/></svg></span>
+        <h3>Files stay on your device</h3>
+        <p>Maps are saved on your computer and never pass through a server; opening, editing and saving all happen locally.</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.06s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span>
+        <h3>Works with .xmind and .mmap</h3>
+        <p>Open existing .xmind files and keep editing, or save as the other format — convert freely between the two.</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.12s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 5.5-2.8"/><path d="M15.5 9.9A10 10 0 0 1 19 12.5"/><path d="M2 8.5a15 15 0 0 1 4.5-2.6"/><path d="M22 8.5a15 15 0 0 0-9.6-3.4"/></svg></span>
+        <h3>Usable offline</h3>
+        <p>Edit, lay out and export without a connection; every local feature works at full strength.</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.18s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></span>
+        <h3>AI only if you opt in</h3>
+        <p>AI features go online only after you enter your own endpoint; without it, everything else works as usual.</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.24s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+        <h3>Desktop and browser</h3>
+        <p>The Windows desktop app is a single ~9.4 MB executable, and you can also run it right in a browser.</p>
+      </div>
+
+    </div>
+    <p class="trust-note reveal">About analytics: on launch, the desktop app sends a single anonymous “app opened” event to understand overall usage. It contains no document content, titles or file names.</p>
+  </div>
+</section>
+
+<!-- ================= Download ================= -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-logo"><img src="../assets/logo.png" width="84" height="84" alt="MindMap"></div>
+      <h2>Draw your next idea today</h2>
+      <p>Free to download and ready to run. Supports Windows 10 / 11 (uses the built-in WebView2 runtime, usually already installed) — or explore the bundled sample map first.</p>
+      <div class="dl-actions">
+        <a class="btn btn-white" href="https://github.com/guohjcn/mindmap/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download MindMap
+        </a>
+      </div>
+      <div class="dl-meta"> UI in Simplified Chinese / Traditional Chinese / English / 日本語 / Español / Português / Deutsch / Français</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="../assets/logo.png" width="26" height="26" alt="">
+      MindMap
+      <span style="font-weight:400;color:var(--muted)">· Make ideas clear</span>
+    </div>
+    <div class="foot-links">
+      <a href="#layouts">Layouts</a>
+      <a href="#theme">Colors</a>
+      <a href="#markers">Markers</a>
+      <a href="#export">Export</a>
+      <a href="#outline">Outline</a>
+      <a href="#ai">AI</a>
+      <a href="../index.html">简体中文</a>
+      <a href="https://github.com/guohjcn/mindmap">GitHub</a>
+    </div>
+    <div class="foot-copy">
+      <span>© 2026 MindMap </span>
+      <span>Local-first · Works offline · Documents stay on your device</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Right-side anchors ================= -->
+<nav class="dots" aria-label="Quick jump">
+  <a href="#home" aria-label="Home"><span>Home</span></a>
+  <a href="#layouts" aria-label="Layouts"><span>Layouts</span></a>
+  <a href="#theme" aria-label="Colors and themes"><span>Colors &amp; themes</span></a>
+  <a href="#markers" aria-label="Markers and notes"><span>Markers &amp; notes</span></a>
+  <a href="#export" aria-label="Export"><span>Export</span></a>
+  <a href="#outline" aria-label="Outline and editing"><span>Outline &amp; editing</span></a>
+  <a href="#ai" aria-label="AI assistant"><span>AI assistant</span></a>
+  <a href="#trust" aria-label="Local-first"><span>Local-first</span></a>
+  <a href="#download" aria-label="Download"><span>Download</span></a>
+</nav>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

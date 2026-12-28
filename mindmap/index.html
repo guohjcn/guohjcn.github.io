@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindMap — 轻巧、本地优先的思维导图工具</title>
+  <meta name="description" content="MindMap 是一款轻巧、本地优先的思维导图工具：打开 .xmind 与 .mmap，五种骨架、四套配色、54 个标记、PNG 与分层 Excel 导出，可选 AI 助手，8 种界面语言。免费开源。">
+  <meta name="theme-color" content="#5B6CFF">
+  <meta property="og:title" content="MindMap — 把想法画成一眼看清的脑图">
+  <meta property="og:description" content="轻巧、本地优先的思维导图工具。五种骨架、四套配色、54 个标记，一键导出 PNG 与分层 Excel。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- 提示：下载与仓库链接集中在下方几处（顶部下载按钮、各功能按钮、下载区两个按钮、页脚 GitHub），
+     上传前把 https://github.com/guohjcn/mindmap 换成你的实际仓库地址即可。 -->
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="MindMap 首页">
+      <img src="assets/logo.png" alt="MindMap">
+      <span>
+        <span class="brand-name">MindMap</span>
+        <span class="brand-sub">本地思维导图工具</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#layouts">骨架布局</a>
+      <a href="#theme">配色主题</a>
+      <a href="#markers">标记备注</a>
+      <a href="#export">导出</a>
+      <a href="#outline">大纲编辑</a>
+      <a href="#ai">AI 助手</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-pill" href="en/index.html" title="English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+        EN
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/guohjcn/mindmap/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        免费下载
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 首屏 ================= -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-badge reveal"><span class="dot"></span>v1.0.0.1 · 免费 · 本地优先</span>
+      <h1 class="reveal" style="--delay:.08s">把想法，<br>画成<span class="grad">一眼看清</span>的脑图</h1>
+      <p class="lead reveal" style="--delay:.16s">MindMap 是一款轻巧的思维导图工具：打开 .xmind 与 .mmap 文件，用五种骨架梳理结构，用配色、标记和标签突出重点，再一键导出高清图片或分层表格。不用注册，不用联网，所有内容都留在你自己的电脑里。</p>
+      <div class="hero-cta reveal" style="--delay:.24s">
+        <a class="btn btn-primary" href="https://github.com/guohjcn/mindmap/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          立即下载
+        </a>
+        <a class="btn btn-ghost" href="#layouts">
+          看看它能做什么
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="chips reveal" style="--delay:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>本地优先</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>离线可用</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>兼容 .xmind</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>8 种界面语言</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="--delay:.2s">
+      <div class="hero-shot-wrap">
+        <div class="hero-glow"></div>
+        <img class="hero-shot" src="assets/shots/zh/overview.png" width="2160" height="1350" alt="MindMap 主界面：一张带有配色、标记与标签的思维导图，右侧是设计面板" fetchpriority="high">
+        <div class="float-card float-a">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="2"/><rect x="14" y="4" width="7" height="6" rx="2"/><rect x="14" y="14" width="7" height="6" rx="2"/><path d="M10 7h4M17 10v4"/></svg></span>
+          <span><b>5 种骨架结构</b><span>逻辑图 · 组织 · 鱼骨 · 括号</span></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z"/></svg></span>
+          <span><b>54 个内置标记</b><span>优先级 · 任务 · 旗帜 · 星星</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mouse"></span>
+    向下滚动
+  </div>
+</section>
+
+<!-- ================= 数据条 ================= -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-count="5">5</span><em>种</em></div>
+      <div class="stat-label">骨架结构，一键切换</div>
+    </div>
+    <div class="stat reveal" style="--delay:.08s">
+      <div class="stat-num"><span data-count="4">4</span><em>套</em></div>
+      <div class="stat-label">配色方案，整图换装</div>
+    </div>
+    <div class="stat reveal" style="--delay:.16s">
+      <div class="stat-num"><span data-count="54">54</span><em>个</em></div>
+      <div class="stat-label">内置标记，六大分类</div>
+    </div>
+    <div class="stat reveal" style="--delay:.24s">
+      <div class="stat-num"><span data-count="8">8</span><em>种</em></div>
+      <div class="stat-label">界面语言，实时切换</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 骨架布局 ================= -->
+<section class="section feature" id="layouts">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">01</span><span class="f-tag">骨架布局</span></div>
+      <h2>同一份内容，<br>换一种方式看清楚</h2>
+      <p class="f-lead">思路变了，图也该跟着变。MindMap 内置五种经典骨架——逻辑图（向右 / 向左）、组织结构图、鱼骨图、括号图，点一下就能切换，整张脑图立刻重新排布，不用推倒重来。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>五种骨架，一键切换</b><span>从模板面板或菜单里挑选，文字与连线自动重新对齐，结构清晰不凌乱。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>三种连线风格</b><span>折线端正清晰（默认），曲线圆润自然，直线简洁利落，随骨架自由搭配。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>大图也能从容浏览</b><span>拖拽空白处平移，Ctrl + 滚轮缩放，点「适应画布」一键看全貌。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>节点互不遮挡，中英文都好看</b><span>自动计算每个主题的大小与间距；英文按完整单词换行，导出时同样整齐。</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#theme">接着看配色与主题<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/layouts.png" width="2160" height="1350" loading="lazy" alt="骨架模板面板：逻辑图向右、逻辑图向左、组织结构图、鱼骨图、括号图">
+        <span class="shot-badge b-pos-a">5 种骨架模板</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 配色与主题 ================= -->
+<section class="section feature tint rev" id="theme">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">02</span><span class="f-tag">配色与主题</span></div>
+      <h2>白天清爽，<br>夜里专注</h2>
+      <p class="f-lead">四套配色方案，加上亮色 / 暗色两套界面。选中任意主题，还能单独调整填充色、文字颜色与形状，让重点自然地跳出来。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>四套配色，一键换装</b><span>彩虹、柔和、商务、单色。子主题自动继承分支色，层级越深越淡，连线同色系。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>亮色 / 暗色界面</b><span>白天清爽通透，夜里低亮度不刺眼，选择会记在本机，下次打开保持不变。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>节点样式自由调</b><span>形状（圆角矩形 / 矩形 / 椭圆）、填充色、文字颜色、圆角与字号，可单独设置或跟随分支。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>画布背景三选一</b><span>纯白、点阵或透明，截图、贴进文档或演示文稿都好看。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="theme-demo">
+        <div class="seg" role="tablist" aria-label="主题预览">
+          <button type="button" data-theme-btn="light" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            亮色
+          </button>
+          <button type="button" data-theme-btn="dark" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            暗色
+          </button>
+        </div>
+        <div class="theme-stage">
+          <div class="theme-stack" id="themeStack">
+            <img class="shot t-light" src="assets/shots/zh/theme-light.png" width="2160" height="1350" loading="lazy" alt="MindMap 亮色界面与四套配色方案">
+            <img class="shot t-dark" src="assets/shots/zh/theme-dark.png" width="2160" height="1350" loading="lazy" alt="MindMap 暗色界面与四套配色方案">
+          </div>
+        </div>
+        <p class="theme-caption">点上面的按钮，预览两种界面</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 标记、标签与备注 ================= -->
+<section class="section feature" id="markers">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">03</span><span class="f-tag">标记、标签与备注</span></div>
+      <h2>重点在哪里，<br>一眼就能看见</h2>
+      <p class="f-lead">优先级、进度、风险、灵感……用标记和标签标出来，别人拿到图也能立刻看懂。需要展开说明的内容写进备注，不挤占画布。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>6 类 54 个标记</b><span>优先级、任务、旗帜、星星、人像、符号，彩色圆形徽标，贴在节点上清晰可辨。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>自定义标签</b><span>给主题加上任意文字标签，像胶囊一样贴在节点旁，随节点一起移动。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>每个主题都能写备注</b><span>在设计面板里记录背景、链接与细节，改动即时保存。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>显示与否由你决定</b><span>标记和标签可以随时隐藏，画面更干净，也不会丢失已有内容。</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#export">接着看导出<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/markers.png" width="2160" height="1350" loading="lazy" alt="标记与标签面板：优先级、任务、旗帜、星星等 54 个标记">
+        <span class="shot-badge b-pos-b">54 个标记 · 6 大分类</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 导出 ================= -->
+<section class="section feature tint rev" id="export">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">04</span><span class="f-tag">导出</span></div>
+      <h2>做完的图，<br>随时拿去交付</h2>
+      <p class="f-lead">需要贴进文档或汇报？导出高清 PNG。需要整理成清单？导出分层 Excel。两种格式都从同一张脑图直接生成，不用手工重排。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>PNG 高清整图</b><span>1x / 2x / 3x 倍率可选，白色或透明背景，自动裁剪空白；折叠的分支不会出现在图里。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Excel 分层表格</b><span>每个层级一列、每个叶子主题一行，默认把同分支的上级主题纵向合并成树状结构。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>打开就能继续用</b><span>表头冻结并带筛选，首列保留分支色条，标记也会追加到文字里。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>导出前实时预览</b><span>色条、标记、单元格合并三个开关随时切换，预览表格同步更新。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/export.png" width="2160" height="1350" loading="lazy" alt="导出面板：Excel 分层表格设置与实时预览">
+        <span class="shot-badge b-pos-a">PNG · 分层 Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 大纲与快速编辑 ================= -->
+<section class="section feature" id="outline">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">05</span><span class="f-tag">大纲与快速编辑</span></div>
+      <h2>手不离键盘，<br>大图也不迷路</h2>
+      <p class="f-lead">熟悉快捷键的人可以全程不碰鼠标；刚上手也没关系，选中节点旁边就有「+」按钮，点一下就能接着往下写。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>常用快捷键</b><span>Tab 新建子主题，Enter 新建同级，F2 编辑，Space 折叠 / 展开，Delete 删除。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>80 步撤销重做</b><span>Ctrl + Z / Ctrl + Y 放心试错，改错了随时退回。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>大纲视图</b><span>右侧「大纲」页按层级列出全部主题，点击条目会自动展开并定位到对应节点。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>选中即出现「+」</b><span>不用记快捷键，点节点右侧的圆形按钮就能添加子主题。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/outline.png" width="2160" height="1350" loading="lazy" alt="大纲面板：按层级列出全部主题，点击即可定位">
+        <span class="shot-badge b-pos-b">80 步撤销 · 大纲定位</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 AI 助手 ================= -->
+<section class="section feature tint rev" id="ai">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">06</span><span class="f-tag">AI 助手（可选）</span></div>
+      <h2>让 AI 帮你起个头，<br>剩下的交给你</h2>
+      <p class="f-lead">把会议纪要、文章或零散的想法粘贴进来，AI 可以帮你整理成结构清晰的脑图；反过来，也能把现有脑图写成一篇通顺的文章。不用 AI 也完全不影响其他功能。</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>文本 → 脑图</b><span>一次生成完整结构并替换当前画布，不满意可以一键撤销回到原图。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>脑图 → 文本</b><span>本地大纲完全离线，标记与标签自动转成符号；也可以让 AI 扩写成文章。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>兼容 OpenAI 接口</b><span>填写你自己的接口地址、模型与 Key，自由选择服务商。</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Key 只存在本机</b><span>不会写进脑图文件，也不会随导出内容一起泄露。</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="assets/shots/zh/ai.png" width="2160" height="1350" loading="lazy" alt="AI 助手面板：文本转脑图、脑图转文本">
+        <span class="shot-badge b-pos-a">可选功能 · 自备接口</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 本地优先 ================= -->
+<section class="section trust" id="trust">
+  <div class="wrap">
+    <div class="trust-head reveal">
+      <span class="trust-eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/></svg>本地优先</span>
+      <h2>你的想法，只属于你</h2>
+      <p>思维导图里，往往是最原始、最未成形的想法。MindMap 把「数据留在本机」当作底线：不注册账号、不上传文件、不强制联网。</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path d="M10 19h4"/></svg></span>
+        <h3>文件只留在本机</h3>
+        <p>脑图保存在你自己的电脑上，不经过任何服务器；打开、编辑、保存都在本地完成。</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.06s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span>
+        <h3>兼容 .xmind 与 .mmap</h3>
+        <p>直接打开已有的 .xmind 文件继续编辑，也可以另存为另一种格式，两种格式自由转换。</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.12s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.5a10 10 0 0 1 5.5-2.8"/><path d="M15.5 9.9A10 10 0 0 1 19 12.5"/><path d="M2 8.5a15 15 0 0 1 4.5-2.6"/><path d="M22 8.5a15 15 0 0 0-9.6-3.4"/></svg></span>
+        <h3>离线也能用</h3>
+        <p>没有网络照样编辑、排版、导出，所有本地功能都不打折扣。</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.18s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></span>
+        <h3>AI 由你决定要不要用</h3>
+        <p>只有你主动填写接口信息后 AI 功能才会联网；不配置，其他功能照常使用。</p>
+      </div>
+      <div class="trust-card reveal" style="--delay:.24s">
+        <span class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+        <h3>桌面与浏览器都能用</h3>
+        <p>Windows 桌面版是单个约 9.4 MB 的可执行文件，也可以直接在浏览器里打开使用。</p>
+      </div>
+
+    </div>
+    <p class="trust-note reveal">关于使用统计：桌面版在启动时仅发送一条匿名的「程序已打开」事件，用于了解大致的使用情况，不包含任何文档内容、标题或文件名。</p>
+  </div>
+</section>
+
+<!-- ================= 下载 ================= -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-logo"><img src="assets/logo.png" width="84" height="84" alt="MindMap"></div>
+      <h2>现在，把下一个想法画出来</h2>
+      <p>免费下载，打开即用。支持 Windows 10 / 11（需要系统自带的 WebView2 运行时，一般已内置）；也可以先看看内置的演示脑图。</p>
+      <div class="dl-actions">
+        <a class="btn btn-white" href="https://github.com/guohjcn/mindmap/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          下载 MindMap
+        </a>
+      </div>
+      <div class="dl-meta"> 界面支持 简体中文 / 繁體中文 / English / 日本語 / Español / Português / Deutsch / Français</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" width="26" height="26" alt="">
+      MindMap
+      <span style="font-weight:400;color:var(--muted)">· 把想法画清楚</span>
+    </div>
+    <div class="foot-links">
+      <a href="#layouts">骨架布局</a>
+      <a href="#theme">配色主题</a>
+      <a href="#markers">标记备注</a>
+      <a href="#export">导出</a>
+      <a href="#outline">大纲编辑</a>
+      <a href="#ai">AI 助手</a>
+      <a href="en/index.html">English</a>
+      <a href="https://github.com/guohjcn/mindmap">GitHub</a>
+    </div>
+    <div class="foot-copy">
+      <span>© 2026 MindMap</span>
+      <span>本地优先 · 离线可用 · 文档只留在本机</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= 右侧锚点 ================= -->
+<nav class="dots" aria-label="快捷跳转">
+  <a href="#home" aria-label="首页"><span>首页</span></a>
+  <a href="#layouts" aria-label="骨架布局"><span>骨架布局</span></a>
+  <a href="#theme" aria-label="配色与主题"><span>配色与主题</span></a>
+  <a href="#markers" aria-label="标记与备注"><span>标记与备注</span></a>
+  <a href="#export" aria-label="导出"><span>导出</span></a>
+  <a href="#outline" aria-label="大纲与编辑"><span>大纲与编辑</span></a>
+  <a href="#ai" aria-label="AI 助手"><span>AI 助手</span></a>
+  <a href="#trust" aria-label="本地优先"><span>本地优先</span></a>
+  <a href="#download" aria-label="立即下载"><span>立即下载</span></a>
+</nav>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
