@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VersionDesk — Git &amp; SVN as easy as a file manager</title>
+  <meta name="description" content="VersionDesk is a lightweight Windows desktop client for Git and SVN: a file-browser workspace, Tortoise-style status colours, syntax-highlighted preview, commit history and blame, in light and dark themes.">
+  <meta name="theme-color" content="#2452C6">
+  <meta property="og:title" content="VersionDesk — Git &amp; SVN as easy as a file manager">
+  <meta property="og:description" content="A file-browser style Git / SVN desktop client: see status at a glance, commit only the files you pick, and switch themes as you like.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= Top navigation ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="VersionDesk home">
+      <img src="../assets/logo.png" alt="VersionDesk" width="34" height="34">
+      <span>
+        <span class="brand-name">VersionDesk</span>
+        <span class="brand-sub">Git &amp; SVN desktop client</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Page navigation">
+      <a href="#workspace">Workspace</a>
+      <a href="#history">History</a>
+      <a href="#commit">Commit</a>
+      <a href="#branches">Branches</a>
+      <a href="#details">Details</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang-pill" href="../index.html" title="简体中文">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+        中文
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/guohjcn/VersionDesk/releases/latest" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        Free download
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow-badge reveal"><span class="dot"></span>Windows 10 / 11 · Git &amp; SVN ready · Free</span>
+      <h1 class="reveal" style="--delay:.08s">Use Git &amp; SVN<br>like a <span class="grad">file manager</span></h1>
+      <p class="lead reveal" style="--delay:.16s">Folder tree, file list, status colours, syntax-highlighted preview and commit history—all in one window. No command line to memorise; just open your Git or SVN project and get things done.</p>
+      <div class="hero-cta reveal" style="--delay:.24s">
+        <a class="btn btn-primary" href="https://github.com/guohjcn/VersionDesk/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download free
+        </a>
+        <a class="btn btn-ghost" href="#workspace">
+          See what it can do
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="chips reveal" style="--delay:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Git + SVN support</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>File-browser workflow</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Syntax-highlighted preview</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Light &amp; dark themes</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>External diff tools</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal" style="--delay:.2s">
+      <div class="hero-shot-wrap">
+        <div class="hero-glow"></div>
+        <img class="hero-shot" src="../assets/shots/main.jpg" width="1280" height="805" alt="VersionDesk main window: file-browser workspace, status pills and inspector" fetchpriority="high">
+        <div class="float-card float-a">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+          <span><b>Status at a glance</b><span>4 modified · 1 added · 3 untracked</span></span>
+        </div>
+        <div class="float-card float-b">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span>
+          <span><b>Syntax-highlighted preview</b><span>First 100 lines · read without an editor</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="mouse"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- ================= Stats band ================= -->
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span data-count="2">2</span></div>
+      <div class="stat-label">Version control systems: Git and SVN in one UI</div>
+    </div>
+    <div class="stat reveal" style="--delay:.08s">
+      <div class="stat-num"><span data-count="8">8</span></div>
+      <div class="stat-label">File statuses: colours, pills and counts agree</div>
+    </div>
+    <div class="stat reveal" style="--delay:.16s">
+      <div class="stat-num"><span data-count="100">100</span><em>lines</em></div>
+      <div class="stat-label">Quick preview: syntax-highlighted, no editor needed</div>
+    </div>
+    <div class="stat reveal" style="--delay:.24s">
+      <div class="stat-num"><span data-count="2">2</span></div>
+      <div class="stat-label">Interface themes: crisp light, easy dark</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 01 File-browser workspace ================= -->
+<section class="section feature" id="workspace">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">01</span><span class="f-tag">File-browser workspace</span></div>
+      <h2>Find a file,<br>just like in Explorer</h2>
+      <p class="f-lead">Folder tree on the left, file list in the middle, inspector on the right. Every file and folder is colour-coded Tortoise-style: modified, added, deleted, or not under version control yet is clear at a glance.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Folder tree, breadcrumbs and search</b><span>Move around your project like browsing folders. Search filters the current folder, and status pills let you focus on one kind of change.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Eight status pills, all with counts</b><span>All, Modified, Added, Deleted, Untracked, Conflicted, Ignored and Clean are always present—click one to filter instantly.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Sortable columns and Ctrl / Shift multi-select</b><span>Sort by name, status, modified time or size; multi-select to revert, add, ignore, stop tracking or delete in batches.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Commit only the files you select</b><span>Multi-select files and click Commit selected (N) to commit just that subset—no need to commit the whole project.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#history">Next: commit history<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/main-diff.jpg" width="1280" height="805" loading="lazy" alt="File-browser workspace: folder tree, status pills, file list and inspector">
+        <span class="shot-badge blue b-pos-a">Status pills count live</span>
+        <span class="shot-badge b-pos-b">Commit only ticked files</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 History & blame ================= -->
+<section class="section feature tint rev" id="history">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">02</span><span class="f-tag">History &amp; blame</span></div>
+      <h2>Every commit,<br>easy to read</h2>
+      <p class="f-lead">Commit list on the left, details on the right. When a message's first line is too long to be a title, it is shown as regular body text instead of bold; the whole message can be selected and copied, and the author, time, branch and changed-file statistics are all laid out clearly.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Title and body, clearly separated</b><span>A first line that fits on one line becomes the bold title; an over-long first line is shown as regular body text, which reads far more naturally.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Selectable, copyable messages</b><span>The commit message is ordinary selectable text—copy a paragraph to a colleague or paste it somewhere else.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Changed files at a glance</b><span>Author, date, branch, refs and changed-file statistics for the selected commit are all listed on the right.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Line-by-line blame</b><span>See who last touched each line, in which commit and when—for both Git and SVN.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#commit">Next: commit dialog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/history.jpg" width="1000" height="681" loading="lazy" alt="Commit history: commit list on the left, message, author and changed files on the right">
+        <span class="shot-badge warn b-pos-a">Long first line stays regular text</span>
+        <span class="shot-badge blue b-pos-b">Changed files at a glance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 Commit dialog ================= -->
+<section class="section feature tint rev" id="commit">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">03</span><span class="f-tag">Commit dialog</span></div>
+      <h2>Commit only<br>what you choose</h2>
+      <p class="f-lead">Lay out every change before committing: tick the files to include, check the totals and write a clear message. Files that are not under version control yet are folded into a single summary line, keeping the dialog tidy.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Tick-to-commit</b><span>Changes already under version control are ticked by default, and you can select all or clear all with one click.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Untracked / conflicted files kept separate</b><span>They are summarised in one line; click View N items to expand a height-limited list when you need it.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Multi-line commit messages</b><span>Up to 4,000 characters, a live counter, a sample-message button and Ctrl + Enter to commit.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Optional push after commit</b><span>One less click when you are shipping in small steps.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#branches">Next: branches &amp; sync<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap center">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/commit.jpg" width="820" height="828" loading="lazy" alt="Commit dialog: tick files to commit, untracked-file summary and commit message">
+        <span class="shot-badge blue b-pos-a">Only ticked files are committed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 Branches & sync ================= -->
+<section class="section feature" id="branches">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">04</span><span class="f-tag">Branches &amp; sync</span></div>
+      <h2>Create, switch and merge<br>without memorising commands</h2>
+      <p class="f-lead">The branch manager puts local branches, the current branch marker and latest commits in one place: create, switch, merge into current and delete—all from a single window.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Create and switch in one step</b><span>Tick “Switch after creating” to move onto the new branch immediately; switch back with a double-click or the Switch button.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Merge into the current branch</b><span>Select a branch and merge; if conflicts appear, the main window marks those files in amber.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Update / pull and push</b><span>Available from the toolbar and context menus; the Push button also shows how many commits are waiting to be pushed.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Checkout, create and relocate</b><span>Check out / clone a remote repository, create a new local Git repository, or relocate an SVN working copy to a new repository URL.</span></span>
+        </li>
+      </ul>
+      <a class="f-link" href="#theme">See light &amp; dark themes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="shot-wrap">
+        <div class="shot-glow"></div>
+        <img class="shot" src="../assets/shots/branches.jpg" width="900" height="692" loading="lazy" alt="Branch manager: create, switch, merge and delete branches">
+        <span class="shot-badge blue b-pos-a">Current branch at a glance</span>
+        <span class="shot-badge b-pos-b">8 branches in one list</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 Light & dark themes ================= -->
+<section class="section feature tint rev" id="theme">
+  <div class="wrap feature-grid">
+    <div class="f-copy reveal">
+      <div class="f-head"><span class="f-num">05</span><span class="f-tag">Light &amp; dark themes</span></div>
+      <h2>Crisp by day,<br>easy at night</h2>
+      <p class="f-lead">Both themes are crafted from the same design: warm and airy in light mode, low-glare and comfortable in dark mode. Try the buttons below—in the app, switching re-skins every open window instantly.</p>
+      <ul class="bullets">
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Light: warm and clear</b><span>A paper-warm off-white background with ink-blue accents—clear without being harsh during the day.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Dark: low glare, easy on the eyes</b><span>Deep grey-blue rather than pure black, with status colours that stay vivid and easy to tell apart.</span></span>
+        </li>
+        <li class="bullet">
+          <span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+          <span class="b-txt"><b>Instant, remembered theming</b><span>The main window, inspector, scroll bars, preview and dialogs opened later all switch together.</span></span>
+        </li>
+      </ul>
+    </div>
+    <div class="f-visual reveal" style="--delay:.14s">
+      <div class="theme-demo">
+        <div class="seg" role="tablist" aria-label="Theme preview">
+          <button type="button" data-theme-btn="light" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+            Light
+          </button>
+          <button type="button" data-theme-btn="dark" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            Dark
+          </button>
+        </div>
+        <div class="theme-stage">
+          <div class="theme-stack" id="themeStack">
+            <img class="shot t-light" src="../assets/shots/main-diff.jpg" width="1280" height="805" loading="lazy" alt="VersionDesk light theme">
+            <img class="shot t-dark" src="../assets/shots/dark.jpg" width="1280" height="805" loading="lazy" alt="VersionDesk dark theme">
+          </div>
+        </div>
+        <p class="theme-caption">Use the buttons above to preview both themes · Click a screenshot to enlarge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Gallery ================= -->
+<section class="section gallery" id="details">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+        More details
+      </span>
+      <h2>Small touches that make it a joy to use</h2>
+      <p>From preview and blame to external tools in Settings—every detail is there to make everyday version control lighter.</p>
+    </div>
+    <div class="gallery-grid">
+      <article class="g-card reveal">
+        <div class="g-shot"><img src="../assets/shots/preview.jpg" width="1280" height="805" loading="lazy" alt="Preview tab: syntax-highlighted first 100 lines"></div>
+        <div class="g-body">
+          <h3><span class="tag-dot"></span>Syntax-highlighted preview</h3>
+          <p>Read the first 100 lines without opening an editor—no line numbers, syntax coloured by file type, re-coloured with the theme. Binary files get a clear notice.</p>
+        </div>
+      </article>
+      <article class="g-card reveal" style="--delay:.08s">
+        <div class="g-shot"><img src="../assets/shots/folder.jpg" width="1280" height="805" loading="lazy" alt="Folder inspector: directory summary and child entries"></div>
+        <div class="g-body">
+          <h3><span class="tag-dot"></span>Folder inspector</h3>
+          <p>Selecting a folder no longer leaves the right pane blank: see child folder / file counts plus up to 200 child entries with status, modified time and size.</p>
+        </div>
+      </article>
+      <article class="g-card reveal" style="--delay:.12s">
+        <div class="g-shot"><img src="../assets/shots/blame.jpg" width="1000" height="667" loading="lazy" alt="Blame: commit, author, date and content for every line"></div>
+        <div class="g-body">
+          <h3><span class="tag-dot"></span>Blame</h3>
+          <p>See who last changed each line, when and in which commit—for both Git and SVN—in its own window.</p>
+        </div>
+      </article>
+      <article class="g-card reveal" style="--delay:.16s">
+        <div class="g-shot"><img src="../assets/shots/settings.jpg" width="900" height="686" loading="lazy" alt="Settings: external compare and three-way merge tools"></div>
+        <div class="g-body">
+          <h3><span class="tag-dot"></span>Settings &amp; external tools</h3>
+          <p>Auto-detect Git / SVN paths, connect Beyond Compare, WinMerge or a custom tool; the About tab links straight to the GitHub project page.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Dark: craft & habits ================= -->
+<section class="section craft" id="craft">
+  <div class="wrap">
+    <div class="craft-head reveal">
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.1 7.6 7.5 9 4.4-1.4 7.5-4.6 7.5-9V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Craft &amp; habits
+      </span>
+      <h2>The nice parts live in the small things</h2>
+      <p>Beyond the headline features, VersionDesk takes care of the little actions that happen every day.</p>
+    </div>
+    <div class="craft-grid">
+      <div class="craft-card reveal">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></span>
+        <h3>Tortoise-consistent status colours</h3>
+        <p>Clean green, modified red, added purple, deleted deep red, conflicted amber, untracked blue, ignored grey. Only real versioned changes count and colour a parent folder; ignored folders never mislabel it.</p>
+      </div>
+      <div class="craft-card reveal" style="--delay:.06s">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14"/><path d="M5 10h9"/><path d="M5 15h11"/><path d="M5 20h7"/></svg></span>
+        <h3>Long messages are not false titles</h3>
+        <p>An over-long first line is shown as regular body text instead of being forced into a bold heading. Messages can be selected and copied; file paths can be copied from the context menu.</p>
+      </div>
+      <div class="craft-card reveal" style="--delay:.12s">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <h3>Recent repositories, one click away</h3>
+        <p>Recent repositories stay at the top of the sidebar, so you can switch between Git and SVN projects at any time; opening a subfolder locates the repository root automatically.</p>
+      </div>
+      <div class="craft-card reveal" style="--delay:.18s">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.3A9.8 9.8 0 0 1 12 5c5 0 9 7 9 7a15.6 15.6 0 0 1-3.3 4.2"/><path d="M6.4 7.5A16 16 0 0 0 3 12s4 7 9 7a9.6 9.6 0 0 0 3.3-.6"/></svg></span>
+        <h3>Ignore and stop tracking</h3>
+        <p>Ignore build output and log folders; stop tracking files added by mistake without deleting them from disk. Rename, revert and batch add are there too.</p>
+      </div>
+      <div class="craft-card reveal" style="--delay:.24s">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg></span>
+        <h3>Caching keeps switching fast</h3>
+        <p>Recently viewed history and file previews are cached, so moving between files feels almost instant.</p>
+      </div>
+      <div class="craft-card reveal" style="--delay:.3s">
+        <span class="craft-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>Transparent, never takes over</h3>
+        <p>VersionDesk only drives the Git / SVN already on your PC and never changes PATH or global configuration. Settings stay on your machine; your repository remains usable from the command line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Download ================= -->
+<section class="section download" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-logo"><img src="../assets/logo.png" width="84" height="84" alt="VersionDesk"></div>
+      <h2>Put version control back where your files live</h2>
+      <p>Free download, unzip and run. Works on Windows 10 / 11—all you need is Git or SVN installed on your PC.</p>
+      <div class="dl-actions">
+        <a class="btn btn-white" href="https://github.com/guohjcn/VersionDesk/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          Download VersionDesk
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="../assets/logo.png" width="26" height="26" alt="">
+      VersionDesk
+      <span style="font-weight:400;color:var(--muted)">· Git &amp; SVN as easy as a file manager</span>
+    </div>
+    <div class="foot-links">
+      <a href="#workspace">Workspace</a>
+      <a href="#history">History</a>
+      <a href="#commit">Commit</a>
+      <a href="#branches">Branches</a>
+      <a href="#details">More details</a>
+      <a href="../index.html">中文</a>
+      <a href="https://github.com/guohjcn/VersionDesk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="foot-copy">
+      <span>Local tools · No environment takeover · Light &amp; dark themes</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Side anchors ================= -->
+<nav class="dots" aria-label="Quick jump">
+  <a href="#home" aria-label="Home"><span>Home</span></a>
+  <a href="#workspace" aria-label="Workspace"><span>File-browser workspace</span></a>
+  <a href="#history" aria-label="History"><span>History &amp; blame</span></a>
+  <a href="#commit" aria-label="Commit"><span>Commit dialog</span></a>
+  <a href="#branches" aria-label="Branches"><span>Branches &amp; sync</span></a>
+  <a href="#theme" aria-label="Themes"><span>Light &amp; dark themes</span></a>
+  <a href="#details" aria-label="More details"><span>More details</span></a>
+  <a href="#craft" aria-label="Craft"><span>Craft &amp; habits</span></a>
+  <a href="#download" aria-label="Download"><span>Download VersionDesk</span></a>
+</nav>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
