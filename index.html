@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>guohjcn · 小工具集 — VersionDesk / WinSweep / MindMap</title>
+  <meta name="description" content="guohjcn 的小工具集：VersionDesk（Git / SVN 桌面客户端）、WinSweep（Windows 清理与优化）、MindMap（本地思维导图）。免费、本地优先、界面干净。">
+  <meta name="theme-color" content="#F6F2E9">
+  <meta property="og:title" content="guohjcn · 小工具集">
+  <meta property="og:description" content="把日常的小工具，做得更顺手一点。免费、本地优先、持续更新。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://guohjcn.github.io/mindmap/assets/shots/zh/overview.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232452C6'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%23fff'%3EG%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ============================================================
+       guohjcn · 小工具集 主页
+       暖纸底色 + 墨蓝主色，每个应用卡片使用各自的品牌色 --app
+       新增应用：复制一张 .app 卡片，改 --app / --app-soft 与内容即可
+       ============================================================ */
+    :root {
+      --bg: #F6F2E9;
+      --bg-2: #FBF9F4;
+      --card: #FFFDF9;
+      --ink: #141C2E;
+      --ink-2: #3B4660;
+      --muted: #6B7489;
+      --line: #E6DFD0;
+      --accent: #2452C6;
+      --accent-2: #3F6FE0;
+      --amber: #F2A33C;
+      --green: #1D9A5A;
+      --radius: 22px;
+      --nav-h: 68px;
+      --shadow-sm: 0 2px 8px rgba(32, 38, 62, .06);
+      --shadow-md: 0 14px 34px -16px rgba(32, 38, 62, .24), 0 4px 12px -6px rgba(32, 38, 62, .08);
+      --shadow-lg: 0 46px 90px -32px rgba(17, 24, 48, .42), 0 18px 40px -22px rgba(17, 24, 48, .24);
+      --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(.22, .68, .32, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: rgba(36, 82, 198, .2); }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- 滚动进度条 ---------- */
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120;
+      background: linear-gradient(90deg, var(--accent), #5B6CFF 55%, var(--amber));
+      transform-origin: 0 50%; transform: scaleX(0);
+      transition: transform .08s linear;
+    }
+
+    /* ---------- 顶部导航 ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
+      display: flex; align-items: center;
+      background: rgba(246, 242, 233, .72);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s, background .25s, box-shadow .25s;
+    }
+    .nav.scrolled {
+      background: rgba(246, 242, 233, .9);
+      border-bottom-color: rgba(20, 28, 46, .08);
+      box-shadow: 0 8px 26px -18px rgba(17, 24, 48, .32);
+    }
+    .nav-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #2452C6, #5B6CFF);
+      color: #fff; font-weight: 800; font-size: 1.08rem; letter-spacing: -.02em;
+      box-shadow: 0 6px 14px -6px rgba(36, 82, 198, .6);
+    }
+    .brand-name { font-size: 1.1rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; display: block; }
+    .brand-sub { font-size: .68rem; color: var(--muted); letter-spacing: .02em; margin-top: 1px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 2px; margin-left: 8px; flex: 1; }
+    .nav-links a {
+      position: relative; padding: 8px 13px; border-radius: 9px;
+      font-size: .9rem; font-weight: 600; color: var(--ink-2);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--accent); background: rgba(36, 82, 198, .08); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px;
+      font-size: .93rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+      transition: transform .2s var(--ease), box-shadow .2s, background .2s, border-color .2s, color .2s;
+    }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 26px -12px rgba(36, 82, 198, .75);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -14px rgba(36, 82, 198, .8); }
+    .btn-ghost {
+      color: var(--ink); background: rgba(255, 253, 249, .8);
+      border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    }
+    .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(20, 28, 46, .22); background: #fff; }
+    .btn-sm { padding: 9px 16px; font-size: .84rem; }
+
+    /* ---------- 首屏 ---------- */
+    .hero { position: relative; padding: calc(var(--nav-h) + 66px) 0 78px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(760px 460px at 88% 2%, rgba(91, 108, 255, .16), transparent 62%),
+        radial-gradient(620px 420px at 2% 22%, rgba(36, 82, 198, .12), transparent 62%),
+        radial-gradient(520px 360px at 58% 78%, rgba(242, 163, 60, .1), transparent 65%);
+    }
+    .hero-grid {
+      position: relative; display: grid; grid-template-columns: 1.04fr .96fr;
+      gap: clamp(32px, 5vw, 68px); align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(255, 253, 249, .82); border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      font-size: .8rem; font-weight: 700; color: var(--ink-2); letter-spacing: .01em;
+    }
+    .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .pulse::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      background: rgba(29, 154, 90, .35); animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+
+    .hero h1 {
+      margin: 22px 0 0;
+      font-size: clamp(2.35rem, 5vw, 4rem);
+      line-height: 1.14; font-weight: 800; letter-spacing: -.035em;
+    }
+    .grad {
+      background: linear-gradient(100deg, #2452C6 5%, #5B6CFF 58%, #8A6CFF);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .lead { margin: 22px 0 0; max-width: 33em; font-size: 1.06rem; color: var(--ink-2); line-height: 1.85; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: .82rem; color: var(--muted); font-weight: 600; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--accent); }
+
+    /* 首屏右侧：截图 + 应用坞 */
+    .stage { position: relative; perspective: 1400px; }
+    .stage::before {
+      content: ""; position: absolute; inset: -44px -34px; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(20, 28, 46, .18) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+      mask-image: radial-gradient(closest-side, #000 30%, transparent);
+    }
+    .stage-glow {
+      position: absolute; inset: 10% -4% -8% 4%; z-index: 0; pointer-events: none;
+      background: linear-gradient(120deg, rgba(36, 82, 198, .42), rgba(91, 108, 255, .34) 50%, rgba(242, 163, 60, .36));
+      filter: blur(58px); opacity: .55; border-radius: 44px;
+    }
+    .stage-frame {
+      position: relative; z-index: 1;
+      margin: 0; padding: 10px; border-radius: 24px;
+      background: #fff; border: 1px solid rgba(20, 28, 46, .08);
+      box-shadow: var(--shadow-lg);
+      transform: rotate(-1.4deg);
+      transition: transform .5s var(--ease);
+    }
+    .stage:hover .stage-frame { transform: rotate(-.5deg) translateY(-4px); }
+    .stage-frame img { width: 100%; height: auto; border-radius: 15px; }
+    .stage-badge {
+      position: absolute; z-index: 3; top: -16px; right: -8px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255, 253, 249, .9); border: 1px solid rgba(255, 255, 255, .8);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-md);
+      font-size: .78rem; font-weight: 700; color: var(--ink-2);
+    }
+    .stage-dock {
+      position: absolute; z-index: 3; left: -20px; bottom: -28px;
+      display: flex; gap: 4px; padding: 9px; border-radius: 18px;
+      background: rgba(255, 253, 249, .88); border: 1px solid rgba(255, 255, 255, .85);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-md);
+    }
+    .dock-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 12px 7px 8px; border-radius: 12px;
+      font-size: .8rem; font-weight: 700; color: var(--ink-2);
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .dock-item img { width: 26px; height: 26px; border-radius: 7px; }
+    .dock-item:hover { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    /* ---------- 数据条 ---------- */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .stat { padding: 26px 24px; position: relative; }
+    .stat + .stat::before { content: ""; position: absolute; left: 0; top: 24px; bottom: 24px; width: 1px; background: var(--line); }
+    .stat-num { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; display: flex; align-items: baseline; gap: 5px; }
+    .stat-num em { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+    .stat-label { margin-top: 7px; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+    .stat:nth-child(1) .stat-num { color: #2452C6; }
+    .stat:nth-child(2) .stat-num { color: #0B78D0; }
+    .stat:nth-child(3) .stat-num { color: #5B6CFF; }
+    .stat:nth-child(4) .stat-num { color: #C77A12; }
+
+    /* ---------- 区块标题 ---------- */
+    section { padding-top: 84px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 34px; }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .74rem; font-weight: 800; letter-spacing: .14em; color: var(--accent);
+    }
+    .sec-eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+    .sec-head h2 { margin: 10px 0 0; font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.2; }
+    .sec-note { margin: 0; font-size: .92rem; color: var(--muted); line-height: 1.8; max-width: 30em; }
+
+    /* ---------- 应用卡片 ---------- */
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+    .app {
+      --app: #2452C6; --app-soft: #EAF0FF;
+      position: relative; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .35s;
+    }
+    .app::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--app) 13%, transparent), transparent 72%);
+      opacity: 0; transition: opacity .35s;
+    }
+    .app:hover {
+      transform: translateY(-7px);
+      border-color: color-mix(in srgb, var(--app) 36%, var(--line));
+      box-shadow: 0 34px 54px -30px rgba(17, 24, 48, .38), 0 8px 18px -10px rgba(17, 24, 48, .12);
+    }
+    .app:hover::before { opacity: 1; }
+    .app-top { position: relative; z-index: 1; }
+    .app-media {
+      position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+      background: var(--app-soft); border-bottom: 1px solid var(--line);
+    }
+    .app-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(20, 28, 46, .12));
+      opacity: 0; transition: opacity .35s; pointer-events: none;
+    }
+    .app:hover .app-media::after { opacity: 1; }
+    .app-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .7s var(--ease); }
+    .app:hover .app-shot { transform: scale(1.045); }
+    .app-logo {
+      position: absolute; z-index: 2; left: 18px; bottom: -24px;
+      width: 52px; height: 52px; padding: 4px; border-radius: 15px;
+      background: #fff; border: 1px solid rgba(20, 28, 46, .08);
+      box-shadow: 0 10px 22px -10px rgba(17, 24, 48, .35);
+    }
+    .app-logo img { width: 100%; height: 100%; border-radius: 11px; }
+    .app-go {
+      position: absolute; z-index: 2; top: 14px; right: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255, 253, 249, .9); color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, .8); box-shadow: var(--shadow-sm);
+      opacity: 0; transform: translateY(-4px) scale(.92);
+      transition: opacity .3s, transform .3s var(--ease), background .2s, color .2s;
+    }
+    .app-go svg { width: 17px; height: 17px; }
+    .app:hover .app-go { opacity: 1; transform: none; background: var(--app); color: #fff; }
+    .app-body { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; padding: 36px 22px 20px; }
+    .app-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .app-title { margin: 0; font-size: 1.24rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; }
+    .app-title a { transition: color .2s; }
+    .app-title a:hover { color: var(--app); }
+    .app-kind {
+      flex-shrink: 0; padding: 4px 9px; border-radius: 999px;
+      font-size: .67rem; font-weight: 700; letter-spacing: .03em;
+      color: var(--app); background: var(--app-soft);
+    }
+    .app-tagline { margin: 9px 0 0; font-size: .95rem; font-weight: 700; color: var(--ink); }
+    .app-desc { margin: 8px 0 0; flex: 1; font-size: .87rem; line-height: 1.75; color: var(--muted); }
+    .app-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
+    .app-chips li {
+      padding: 4px 9px; border-radius: 7px;
+      font-size: .73rem; font-weight: 600; color: var(--ink-2);
+      background: var(--bg-2); border: 1px solid var(--line);
+    }
+    .app-links {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 18px; padding-top: 15px; border-top: 1px dashed var(--line);
+      font-size: .85rem;
+    }
+    .app-link-primary {
+      display: inline-flex; align-items: center; gap: 5px; margin-right: auto;
+      font-weight: 800; color: var(--app);
+    }
+    .app-link-primary svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+    .app-link-primary:hover svg { transform: translateX(4px); }
+    .app-link { font-weight: 600; color: var(--ink-2); transition: color .2s; }
+    .app-link:hover { color: var(--app); }
+
+    /* ---------- 更多应用 ---------- */
+    .more {
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      margin-top: 24px; padding: 22px 26px; border-radius: 20px;
+      border: 1.5px dashed rgba(20, 28, 46, .18);
+      background: rgba(255, 253, 249, .55);
+    }
+    .more-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px;
+      display: grid; place-items: center;
+      background: #fff; border: 1px solid var(--line); color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .more-icon svg { width: 20px; height: 20px; }
+    .more-text { flex: 1; min-width: 220px; }
+    .more-text strong { display: block; font-size: .96rem; font-weight: 800; }
+    .more-text p { margin: 3px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.65; }
+    .more-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .86rem; font-weight: 700; color: var(--accent); white-space: nowrap;
+    }
+    .more-link svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+    .more-link:hover svg { transform: translateX(4px); }
+
+    /* ---------- 关于（深色面板） ---------- */
+    .about-panel {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(28px, 4vw, 58px);
+      padding: clamp(30px, 4.6vw, 60px);
+      border-radius: 30px; color: #EDF1FA;
+      background: #121A2C;
+      box-shadow: 0 44px 80px -44px rgba(17, 24, 48, .65);
+    }
+    .about-panel::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(520px 320px at 92% 0%, rgba(91, 108, 255, .32), transparent 65%),
+        radial-gradient(420px 300px at 0% 100%, rgba(36, 82, 198, .3), transparent 65%),
+        radial-gradient(300px 220px at 70% 100%, rgba(242, 163, 60, .14), transparent 65%);
+    }
+    .about-copy, .about-list { position: relative; z-index: 1; }
+    .about-copy .sec-eyebrow { color: #9DB6FF; }
+    .about-copy h2 { margin: 12px 0 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.25; color: #fff; }
+    .about-copy p { margin: 16px 0 0; font-size: .95rem; line-height: 1.9; color: rgba(237, 241, 250, .7); }
+    .about-copy .btn { margin-top: 26px; }
+    .btn-light {
+      background: #fff; color: #141C2E;
+      box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .5);
+    }
+    .btn-light:hover { transform: translateY(-2px); background: #F2F6FF; }
+    .about-list { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .principle {
+      display: flex; gap: 15px; align-items: flex-start;
+      padding: 17px 18px; border-radius: 16px;
+      background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .09);
+      transition: transform .3s var(--ease), background .3s, border-color .3s;
+    }
+    .principle:hover { transform: translateX(5px); background: rgba(255, 255, 255, .075); border-color: rgba(255, 255, 255, .18); }
+    .principle-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px;
+      display: grid; place-items: center; color: #fff;
+    }
+    .principle-icon svg { width: 19px; height: 19px; }
+    .principle:nth-child(1) .principle-icon { background: linear-gradient(135deg, #2452C6, #3F6FE0); }
+    .principle:nth-child(2) .principle-icon { background: linear-gradient(135deg, #C77A12, #F2A33C); }
+    .principle:nth-child(3) .principle-icon { background: linear-gradient(135deg, #5B6CFF, #8A6CFF); }
+    .principle strong { display: block; font-size: .95rem; font-weight: 800; color: #fff; }
+    .principle p { margin: 3px 0 0; font-size: .84rem; line-height: 1.7; color: rgba(237, 241, 250, .64); }
+
+    /* ---------- 页脚 ---------- */
+    .foot { margin-top: 84px; border-top: 1px solid var(--line); padding: 40px 0 34px; }
+    .foot-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .foot-brand { display: flex; align-items: flex-start; gap: 12px; max-width: 26em; }
+    .foot-brand strong { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+    .foot-brand p { margin: 3px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.65; }
+    .foot-links { display: flex; gap: 48px; flex-wrap: wrap; }
+    .foot-links div { display: flex; flex-direction: column; gap: 8px; }
+    .foot-links span { font-size: .72rem; font-weight: 800; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+    .foot-links a { font-size: .86rem; font-weight: 600; color: var(--ink-2); transition: color .2s; }
+    .foot-links a:hover { color: var(--accent); }
+    .foot-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-top: 32px; padding-top: 20px; border-top: 1px dashed var(--line);
+      font-size: .78rem; color: var(--muted);
+    }
+
+    /* ---------- 滚动显隐 ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .75s var(--ease), transform .75s var(--ease); transition-delay: var(--delay, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .hero { padding-bottom: 64px; }
+      .stage { max-width: 620px; margin: 0 auto; width: 100%; }
+      .about-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3)::before { display: none; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .stat + .stat::before { top: 22px; bottom: 22px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; gap: 12px; }
+      .nav-links { display: none; }
+      .nav-actions { margin-left: auto; }
+      .hero { padding-top: calc(var(--nav-h) + 44px); }
+      .stage-dock { left: 4px; bottom: -22px; padding: 7px; }
+      .dock-item { padding: 6px 8px; }
+      .dock-item span { display: none; }
+      .stage-badge { top: -14px; right: 4px; }
+      section { padding-top: 64px; }
+      .foot { margin-top: 64px; }
+      .foot-links { gap: 32px; }
+    }
+    @media (max-width: 480px) {
+      .stat { padding: 20px 18px; }
+      .stat-num { font-size: 1.55rem; }
+      .brand-sub { display: none; }
+      .btn { padding: 11px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= 顶部导航 ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="guohjcn 小工具集 首页">
+      <span class="mark" aria-hidden="true">G</span>
+      <span>
+        <span class="brand-name">guohjcn</span>
+        <span class="brand-sub">小工具集</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#apps">应用</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="https://github.com/guohjcn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= 首屏 ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>独立开发 · 桌面小工具 · 全部免费</span>
+        <h1 id="hero-title" class="reveal" style="--delay:.06s">把日常的小工具，<br>做得<span class="grad">更顺手一点</span></h1>
+        <p class="lead reveal" style="--delay:.14s">桌面工具：免费、本地优先、界面干净。它们解决的都是自己每天会遇到的小麻烦，也希望能帮到你。</p>
+        <div class="hero-cta reveal" style="--delay:.22s">
+          <a class="btn btn-primary" href="#apps">
+            浏览应用
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/guohjcn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            访问 GitHub
+          </a>
+        </div>
+        <div class="hero-meta reveal" style="--delay:.3s">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+            免费下载，无内购
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            本地优先，离线可用
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+            持续更新中
+          </span>
+        </div>
+      </div>
+
+      <div class="stage reveal" style="--delay:.18s" aria-label="应用界面预览">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <span class="stage-badge"><span class="pulse" aria-hidden="true"></span>持续更新中</span>
+        <figure class="stage-frame">
+          <img src="mindmap/assets/shots/zh/overview.png" alt="MindMap 思维导图界面预览" width="2160" height="1350" fetchpriority="high">
+        </figure>
+        <div class="stage-dock" aria-label="应用快捷入口">
+          <a class="dock-item" href="#app-versiondesk" title="VersionDesk"><img src="VersionDesk/assets/logo.png" alt="" width="26" height="26"><span>VersionDesk</span></a>
+          <a class="dock-item" href="#app-winsweep" title="WinSweep"><img src="WinSweep/assets/logo.png" alt="" width="26" height="26"><span>WinSweep</span></a>
+          <a class="dock-item" href="#app-mindmap" title="MindMap"><img src="mindmap/assets/logo.png" alt="" width="26" height="26"><span>MindMap</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 数据条 ================= -->
+  <section class="wrap" style="padding-top:0" aria-label="站点数据">
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="stat-num">3<em>款</em></div>
+        <div class="stat-label">已发布的应用，全部可免费下载</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3<em>个</em></div>
+        <div class="stat-label">开源仓库，持续维护与更新</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100<em>%</em></div>
+        <div class="stat-label">本地优先，数据留在你的电脑里</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0<em>元</em></div>
+        <div class="stat-label">免费使用，没有广告与内购</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 应用列表 ================= -->
+  <section class="wrap" id="apps" aria-labelledby="apps-title">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">APPS · 应用</span>
+        <h2 id="apps-title">目前开放的应用</h2>
+      </div>
+      <p class="sec-note">每一款都从自己的真实需求出发，尽量把一件事做好。<br>新的小工具做好后，也会陆续出现在这里。</p>
+    </div>
+
+    <div class="apps-grid">
+
+      <!-- ============ 应用卡片 · VersionDesk ============ -->
+      <article class="app reveal" id="app-versiondesk" style="--app:#2452C6; --app-soft:#EAF0FF;">
+        <div class="app-top">
+          <a class="app-media" href="VersionDesk/index.html" aria-label="查看 VersionDesk 详情">
+            <img class="app-shot" src="VersionDesk/assets/shots/main.jpg" alt="VersionDesk 主界面：文件浏览器式工作区、状态着色与差异预览" width="1280" height="805" loading="lazy">
+          </a>
+          <span class="app-logo"><img src="VersionDesk/assets/logo.png" alt="" width="44" height="44"></span>
+          <span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+        </div>
+        <div class="app-body">
+          <div class="app-title-row">
+            <h3 class="app-title"><a href="VersionDesk/index.html">VersionDesk</a></h3>
+            <span class="app-kind">Git / SVN 客户端</span>
+          </div>
+          <p class="app-tagline">像逛文件夹一样管理 Git 与 SVN</p>
+          <p class="app-desc">文件浏览器式的工作区，状态着色一眼看清；提交只选需要的文件，差异预览带语法着色，还能逐行追溯改动来源。</p>
+          <ul class="app-chips">
+            <li>Git + SVN 双支持</li>
+            <li>语法着色预览</li>
+            <li>亮 / 暗双主题</li>
+          </ul>
+          <div class="app-links">
+            <a class="app-link-primary" href="VersionDesk/index.html">了解详情
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="app-link" href="https://github.com/guohjcn/VersionDesk/releases/latest" target="_blank" rel="noopener">下载</a>
+            <a class="app-link" href="https://github.com/guohjcn/VersionDesk" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 应用卡片 · WinSweep ============ -->
+      <article class="app reveal" id="app-winsweep" style="--app:#0B78D0; --app-soft:#E6F4FF; --delay:.08s">
+        <div class="app-top">
+          <a class="app-media" href="WinSweep/index.html" aria-label="查看 WinSweep 详情">
+            <img class="app-shot" src="WinSweep/assets/shots/zh/overview.png" alt="WinSweep 概览界面：磁盘容量、可清理空间与最近清理记录" width="1252" height="821" loading="lazy">
+          </a>
+          <span class="app-logo"><img src="WinSweep/assets/logo.png" alt="" width="44" height="44"></span>
+          <span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+        </div>
+        <div class="app-body">
+          <div class="app-title-row">
+            <h3 class="app-title"><a href="WinSweep/index.html">WinSweep</a></h3>
+            <span class="app-kind">清理与优化</span>
+          </div>
+          <p class="app-tagline">让 Windows 回到刚装好时的轻快</p>
+          <p class="app-desc">安全、透明、完全离线的 Windows 清理与设置工具：智能清理、空间分析、临时文件排查与常用系统开关，先看后删，不驻留后台。</p>
+          <ul class="app-chips">
+            <li>完全离线</li>
+            <li>先看后删</li>
+            <li>95 条清理规则</li>
+          </ul>
+          <div class="app-links">
+            <a class="app-link-primary" href="WinSweep/index.html">了解详情
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="app-link" href="https://github.com/guohjcn/WinSweep/releases/latest" target="_blank" rel="noopener">下载</a>
+            <a class="app-link" href="https://github.com/guohjcn/WinSweep" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 应用卡片 · MindMap ============ -->
+      <article class="app reveal" id="app-mindmap" style="--app:#5B6CFF; --app-soft:#EDEEFF; --delay:.16s">
+        <div class="app-top">
+          <a class="app-media" href="mindmap/index.html" aria-label="查看 MindMap 详情">
+            <img class="app-shot" src="mindmap/assets/shots/zh/overview.png" alt="MindMap 界面：思维导图与右侧样式面板" width="2160" height="1350" loading="lazy">
+          </a>
+          <span class="app-logo"><img src="mindmap/assets/logo.png" alt="" width="44" height="44"></span>
+          <span class="app-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+        </div>
+        <div class="app-body">
+          <div class="app-title-row">
+            <h3 class="app-title"><a href="mindmap/index.html">MindMap</a></h3>
+            <span class="app-kind">思维导图</span>
+          </div>
+          <p class="app-tagline">把想法画成一眼看清的脑图</p>
+          <p class="app-desc">轻巧、本地优先的思维导图工具：兼容 .xmind 与 .mmap，五种骨架、四套配色、54 个标记，一键导出高清图片与分层表格。</p>
+          <ul class="app-chips">
+            <li>本地优先</li>
+            <li>兼容 .xmind</li>
+            <li>5 种骨架</li>
+          </ul>
+          <div class="app-links">
+            <a class="app-link-primary" href="mindmap/index.html">了解详情
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="app-link" href="https://github.com/guohjcn/mindmap/releases/latest" target="_blank" rel="noopener">下载</a>
+            <a class="app-link" href="https://github.com/guohjcn/mindmap" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 更多应用占位：新增应用时，复制上面的 .app 卡片放在这里即可 -->
+    <div class="more reveal">
+      <span class="more-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </span>
+      <div class="more-text">
+        <strong>更多应用正在路上</strong>
+        <p>新的小工具做好后会陆续加入这里，欢迎在 GitHub 关注更新。</p>
+      </div>
+      <a class="more-link" href="https://github.com/guohjcn" target="_blank" rel="noopener">
+        关注 @guohjcn
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 关于 ================= -->
+  <section class="wrap" id="about" aria-labelledby="about-title">
+    <div class="about-panel reveal">
+      <div class="about-copy">
+        <span class="sec-eyebrow">ABOUT · 关于</span>
+        <h2 id="about-title">只做自己也会用的工具</h2>
+        <p>我不是在做“大而全”的软件，而是把每天遇到的小麻烦，认真做成一个趁手的小工具。所以它们都免费、没有广告，也不需要注册账号——打开就能用，用完就关掉。</p>
+        <p>如果其中某一款刚好也帮到了你，那就再好不过了。欢迎到 GitHub 提建议，或者点个 Star 支持一下。</p>
+        <a class="btn btn-light" href="https://github.com/guohjcn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          在 GitHub 关注我
+        </a>
+      </div>
+      <div class="about-list">
+        <div class="principle">
+          <span class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <div>
+            <strong>本地优先</strong>
+            <p>数据只留在你的电脑里，不强制登录，不依赖云端，离线也能用。</p>
+          </div>
+        </div>
+        <div class="principle">
+          <span class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          </span>
+          <div>
+            <strong>简单直接</strong>
+            <p>界面干净、操作直观，不堆用不到的功能，打开就知道怎么用。</p>
+          </div>
+        </div>
+        <div class="principle">
+          <span class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+          </span>
+          <div>
+            <strong>持续打磨</strong>
+            <p>每个细节都从真实使用出发，小步迭代，把常用工具长期维护下去。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="mark" aria-hidden="true">G</span>
+      <div>
+        <strong>guohjcn · 小工具集</strong>
+        <p>把日常的小工具，做得更顺手一点。</p>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航">
+      <div>
+        <span>应用</span>
+        <a href="VersionDesk/index.html">VersionDesk</a>
+        <a href="WinSweep/index.html">WinSweep</a>
+        <a href="mindmap/index.html">MindMap</a>
+      </div>
+      <div>
+        <span>更多</span>
+        <a href="#apps">全部应用</a>
+        <a href="#about">关于</a>
+        <a href="https://github.com/guohjcn" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year">2026</span> guohjcn</span>
+    <span>手写 HTML 与 CSS · 托管于 GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.querySelector('.nav');
+  var bar = document.querySelector('.progress');
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if (nav) nav.classList.toggle('scrolled', y > 8);
+    if (bar) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(y / h, 1) : 0) + ')';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 滚动显隐
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // 卡片跟随指针的柔光
+  document.querySelectorAll('.app').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // 年份
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
